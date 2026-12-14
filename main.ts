@@ -1,12 +1,11 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Lanternfall Vale — Ember Tactics (Node 22, standard library only): the entry for make.fun's
+// "Make the best turn-based tactics game" bounty (free round best-turn-based-tactics-game-20261213-1600).
+// The game is this directory's game/ folder: plain static files a desktop browser loads offline
+// (game/index.html and its ES modules, no library and no network request). This program hands it in:
+// it copies game/ and screenshots/ from beside this file to /output and writes /output/dossier.json,
+// the summary the judge reads, with the vendored make.fun library. Lantern wardens versus ember
+// monsters on a 10x8 grid, 3 maps, 4 wardens, 5 enemy types; screenshots/ holds 4 real renders of
+// the game's own code (the first by name is the cover).
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +20,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Fail loudly instead of handing in an empty game: the page the browser opens must be there.
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  console.error('main.ts: game/index.html is missing, nothing to hand in');
+  process.exit(1);
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -50,6 +55,9 @@ try {
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
 }
+
+// A local run says what it handed in; the grader reads the same files from /output.
+if (process.exitCode !== 1) console.log(`Lanternfall Vale — Ember Tactics handed in to ${out} (dossier.json written)`);
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 
