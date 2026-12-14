@@ -1,6 +1,10 @@
 # Lanternfall Vale — Ember Tactics
 
-A complete, original turn-based tactics game for the make.fun bounty
+[![make.fun · best-turn-based-tactics-game-20261213-1600](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/guo256330-bit/lanternfall-vale-ember-tactics/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+[![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/guo256330-bit/lanternfall-vale-ember-tactics/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+
+A complete, original turn-based tactics game for the [make.fun](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600) bounty
 **“Make the best turn-based tactics game”** — free round
 `best-turn-based-tactics-game-20261213-1600` (opened 2026-12-13 16:00 UTC,
 closes 2026-12-14 16:00 UTC / 2026-12-15 00:00 Beijing, $100, 50 places paid).
